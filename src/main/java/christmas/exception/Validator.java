@@ -28,7 +28,7 @@ public class Validator {
     }
 
     public static List<String> checkMenuAndAmountInputForm(List<String> menus) {
-        Pattern pattern = Pattern.compile("^[가-힣]*$-^[0-9]+]");
+        Pattern pattern = Pattern.compile("(^[가-힣]+)-\\d{1,2}$");
         for (String menu : menus) {
             Matcher matcher = pattern.matcher(menu);
             if (!matcher.find()) {
