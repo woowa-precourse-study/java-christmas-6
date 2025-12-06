@@ -8,7 +8,7 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 
 public class EventController {
-    private InputView inputView;
+    private final InputView inputView;
 
     public EventController() {
         this.inputView = new InputView();

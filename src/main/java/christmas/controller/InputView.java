@@ -3,7 +3,6 @@ package christmas.controller;
 import camp.nextstep.edu.missionutils.Console;
 import christmas.exception.Validator;
 
-import java.util.HashMap;
 import java.util.List;
 
 public class InputView {
