@@ -17,6 +17,10 @@ public class Order {
         return menu;
     }
 
+    public int getAmount(){
+        return amount;
+    }
+
 
 
 }

@@ -46,30 +46,28 @@ public class ChristmasController {
                 if (!events.containsKey(Event.WEEKEND)){
                     events.put(Event.WEEKEND,0);
                 }
-                events.put(Event.WEEKEND,events.get(Event.WEEKEND)+Event.WEEKEND.getPrice());
+                events.put(Event.WEEKEND,events.get(Event.WEEKEND)+Event.WEEKEND.getPrice()*order.getAmount());
             }
             // 평일 할인
             if(Event.isWeekdayEventAvailable(dayOfWeek,order.getMenu())){
                 if (!events.containsKey(Event.WEEKDAY)){
                     events.put(Event.WEEKDAY,0);
                 }
-                events.put(Event.WEEKDAY,events.get(Event.WEEKDAY)+Event.WEEKDAY.getPrice());
+                events.put(Event.WEEKDAY,events.get(Event.WEEKDAY)+Event.WEEKDAY.getPrice()*order.getAmount());
             }
 
             // 특별 할인
             if(Event.isSpecialEventAvailable(dayOfWeek,date)){
                 if (!events.containsKey(Event.SPECIAL)){
-                    events.put(Event.SPECIAL,0);
+                    events.put(Event.SPECIAL,Event.SPECIAL.getPrice());
                 }
-                events.put(Event.SPECIAL,events.get(Event.SPECIAL)+Event.SPECIAL.getPrice());
             }
 
             // 크리스마스 디데이 할인
             if (date<=25){
                 if (!events.containsKey(Event.CHRISTMAS)){
-                    events.put(Event.CHRISTMAS,0);
+                    events.put(Event.CHRISTMAS,Event.CHRISTMAS.getChristmasPrice(date));
                 }
-                events.put(Event.CHRISTMAS,events.get(Event.CHRISTMAS)+Event.CHRISTMAS.getChristmasPrice(date));
             }
 
 

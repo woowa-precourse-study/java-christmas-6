@@ -42,7 +42,7 @@ public enum Event {
     }
 
     public int getChristmasPrice(int date) {
-        return price+(100*date);
+        return price+(100*(date-1));
     }
 
     public String getName() {
