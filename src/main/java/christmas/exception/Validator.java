@@ -36,8 +36,6 @@ public class Validator {
             }
         }
         return menus;
-
-
     }
 
 

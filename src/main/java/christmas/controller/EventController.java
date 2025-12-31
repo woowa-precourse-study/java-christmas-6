@@ -1,6 +1,7 @@
 package christmas.controller;
 
 import christmas.exception.ErrorMessage;
+import christmas.service.EventService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,17 +10,24 @@ import java.util.Optional;
 
 public class EventController {
     private final InputView inputView;
+    private final EventService eventService;
 
-    public EventController() {
+    public EventController(EventService eventService) {
         this.inputView = new InputView();
+        this.eventService=eventService;
     }
 
     public void startEventPlanner() {
         Optional<Integer> date = getVisitedDate();
         int count = 1;
-        while (date == null && count <= 10) {
+        while (!date.isPresent() && count <= 10) {
             date = getVisitedDate();
             count++;
+        }
+
+        if (!date.isPresent()){
+            inputView.printErrorMessage(ErrorMessage.INPUT_LIMIT_EXCEEDED.getMessage());
+            return;
         }
 
         List<String> menus = getMenus();
@@ -28,18 +36,26 @@ public class EventController {
             menus = getMenus();
             count++;
         }
+
+        if (menus.isEmpty()){
+            inputView.printErrorMessage(ErrorMessage.INPUT_LIMIT_EXCEEDED.getMessage());
+            return;
+        }
+
+        eventService.calculateBenefit(menus,date.get());
+
     }
 
     public Optional<Integer> getVisitedDate() {
-        Optional<Integer> date = null;
+        Optional<Integer> date;
         try {
-            date = Optional.of(inputView.readDate());
+            return Optional.of(inputView.readDate());
         } catch (NoSuchElementException e) {
             inputView.printErrorMessage(ErrorMessage.INVALID_DATE_FORMAT.getMessage());
         } catch (IllegalArgumentException e) {
             inputView.printErrorMessage(ErrorMessage.INVALID_DATE_FORMAT.getMessage());
         }
-        return date;
+        return Optional.empty();
     }
 
     public List<String> getMenus() {
