@@ -47,5 +47,11 @@ public class OutputView {
         System.out.println(String.format("%s원",Parser.formatPrice(price)));
     }
 
+    public static void printBadge(String badge) {
+        System.out.println("\n<12월 이벤트 배지>");
+        System.out.println(badge);
+    }
+
+
 }
 

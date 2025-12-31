@@ -1,6 +1,7 @@
 package christmas.controller;
 
 
+import christmas.domain.Badge;
 import christmas.domain.Event;
 import christmas.domain.Menu;
 import christmas.domain.Order;
@@ -99,7 +100,7 @@ public class ChristmasController {
         OutputView.printEvent(events);
         OutputView.printTotalDiscountPrice(discountTotal);
         OutputView.printFinalPrice(finalTotal);
-//        OutputView.printBage();
+        OutputView.printBadge(Badge.fromPrice(discountTotal));
 
 
     }
