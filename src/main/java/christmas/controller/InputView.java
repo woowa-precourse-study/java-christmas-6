@@ -28,7 +28,6 @@ public class InputView {
         return input;
     }
 
-
     private String readInput(List<Validator> validators) {
         String input = Console.readLine().trim();
         for (Validator v : validators) {
@@ -36,7 +35,6 @@ public class InputView {
         }
         return input;
     }
-
 
     private String readInputWithRetry(List<Validator> validators) {
         int retry = 0;

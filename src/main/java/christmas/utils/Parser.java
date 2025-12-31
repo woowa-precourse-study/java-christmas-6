@@ -11,7 +11,7 @@ public class Parser {
                 .toList();
     }
 
-    public static String formatPrice(int price){
+    public static String formatPrice(int price) {
         DecimalFormat df = new DecimalFormat("###,###");
         return df.format(price);
     }

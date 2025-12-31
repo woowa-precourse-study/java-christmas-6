@@ -7,7 +7,6 @@ import christmas.domain.Menu;
 import christmas.domain.Order;
 import christmas.exception.Validator;
 import christmas.service.ChristmasService;
-import christmas.service.ResultDto;
 import christmas.utils.DateUtil;
 import christmas.utils.Parser;
 
@@ -31,31 +30,31 @@ public class ChristmasController {
     public void run() {
         int date = inputView.readDate();
         LocalDate targetDate = LocalDate.of(2023, 12, date);
-        String dayOfWeek=DateUtil.getDayOfWeek(targetDate);
+        String dayOfWeek = DateUtil.getDayOfWeek(targetDate);
 
-        Map<String,Integer> foods = doRetryMenu(inputView.readMenu());
+        Map<String, Integer> foods = doRetryMenu(inputView.readMenu());
         List<Order> orders = new ArrayList<>();
-        for (String food : foods.keySet()){
-            orders.add(new Order(food,foods.get(food)));
+        for (String food : foods.keySet()) {
+            orders.add(new Order(food, foods.get(food)));
         }
-        int total=service.calculateTotal(orders);
-        Map<Event,Integer> events=service.searchEvent(orders,date, dayOfWeek,total);
-        String gift="없음";
+        int total = service.calculateTotal(orders);
+        Map<Event, Integer> events = service.searchEvent(orders, date, dayOfWeek, total);
+        String gift = "없음";
 
-        if (total>=120000){
-            events.put(Event.GIFT,Event.GIFT.getPrice());
-            gift="샴페인 1개";
-        }
-
-        int discountTotal=0;
-        for (int p:events.values()){
-            discountTotal+=p;
+        if (total >= 120000) {
+            events.put(Event.GIFT, Event.GIFT.getPrice());
+            gift = "샴페인 1개";
         }
 
-        int finalTotal=0;
-        finalTotal=total-discountTotal;
-        if (events.containsKey(Event.GIFT)){
-            finalTotal+=25000;
+        int discountTotal = 0;
+        for (int p : events.values()) {
+            discountTotal += p;
+        }
+
+        int finalTotal = 0;
+        finalTotal = total - discountTotal;
+        if (events.containsKey(Event.GIFT)) {
+            finalTotal += 25000;
         }
 
         OutputView.printTotalPrice(total);
@@ -69,11 +68,11 @@ public class ChristmasController {
 
     }
 
-    public Map<String,Integer> parsingMenu(String input){
+    public Map<String, Integer> parsingMenu(String input) {
         List<String> inputs = Parser.splitBy(input, ",");
         int total = 0;
         boolean isOnlyDrink = true;
-        Map<String,Integer> foods = new HashMap<>();
+        Map<String, Integer> foods = new HashMap<>();
         for (String ip : inputs) {
             List<String> parsedInput = Parser.splitBy(ip, "-");
             String food = parsedInput.get(0);
@@ -86,8 +85,8 @@ public class ChristmasController {
             }
             int value = Validator.validateIsNumber(parsedInput.get(1));
             Validator.validateMinimumOrder(value);
-            foods.put(food,value);
-            total+=value;
+            foods.put(food, value);
+            total += value;
         }
         if (isOnlyDrink) {
             throw new IllegalArgumentException("음료만 주문 시, 주문할 수 없습니다.");
@@ -96,7 +95,7 @@ public class ChristmasController {
         return foods;
     }
 
-    private Map<String,Integer> doRetryMenu(String input) {
+    private Map<String, Integer> doRetryMenu(String input) {
         int retry = 0;
         while (true) {
             try {

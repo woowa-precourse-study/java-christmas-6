@@ -6,31 +6,28 @@ public class Order {
     private final Integer price;
     private final Integer amount;
 
-    public Order(String food,Integer amount){
-        this.menu=Menu.fromFood(food);
-        this.food=food;
-        this.price=menu.getPrice(food);
-        this.amount=amount;
+    public Order(String food, Integer amount) {
+        this.menu = Menu.fromFood(food);
+        this.food = food;
+        this.price = menu.getPrice(food);
+        this.amount = amount;
     }
 
-    public Menu getMenu(){
+    public Menu getMenu() {
         return menu;
     }
 
-    public String getFood(){
+    public String getFood() {
         return food;
     }
 
-    public int getAmount(){
+    public int getAmount() {
         return amount;
     }
 
-    public int getPrice(){
+    public int getPrice() {
         return price;
     }
-
-
-
 
 
 }

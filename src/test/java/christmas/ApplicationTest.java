@@ -31,12 +31,12 @@ class ApplicationTest extends NsTest {
             run("26", "타파스-1,제로콜라-1");
             assertThat(output()).contains(
                     "<주문 메뉴>",
-                    "<할인 전 총주문 금액>"+ LINE_SEPARATOR +"8,500원",
-                    "<증정 메뉴>"+ LINE_SEPARATOR +"없음",
-                    "<혜택 내역>"+ LINE_SEPARATOR +"없음",
-                    "<총혜택 금액>"+ LINE_SEPARATOR +"0원",
-                    "<할인 후 예상 결제 금액>"+ LINE_SEPARATOR +"8,500원",
-                    "<12월 이벤트 배지>"+ LINE_SEPARATOR +"없음"
+                    "<할인 전 총주문 금액>" + LINE_SEPARATOR + "8,500원",
+                    "<증정 메뉴>" + LINE_SEPARATOR + "없음",
+                    "<혜택 내역>" + LINE_SEPARATOR + "없음",
+                    "<총혜택 금액>" + LINE_SEPARATOR + "0원",
+                    "<할인 후 예상 결제 금액>" + LINE_SEPARATOR + "8,500원",
+                    "<12월 이벤트 배지>" + LINE_SEPARATOR + "없음"
             );
         });
     }
@@ -72,7 +72,7 @@ class ApplicationTest extends NsTest {
             run("3", "티본스테이크-1,바비큐립-1,초코케이크-2,제로콜라-1");
             assertThat(output()).contains("<혜택 내역>",
                     "크리스마스 디데이 할인: -1,200원", "평일 할인: -4,046원",
-                    "특별 할인: -1,000원","증정 이벤트: -25,000원");
+                    "특별 할인: -1,000원", "증정 이벤트: -25,000원");
         });
     }
 
