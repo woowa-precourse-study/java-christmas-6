@@ -40,6 +40,10 @@ public class OutputView {
 
     public static void printTotalDiscountPrice(int price) {
         System.out.println("\n<총혜택 금액>");
+        System.out.println(String.format("-%s원",Parser.formatPrice(price)));
+    }
+    public static void printFinalPrice(int price) {
+        System.out.println("\n<할인 후 예상 결제 금액>");
         System.out.println(String.format("%s원",Parser.formatPrice(price)));
     }
 

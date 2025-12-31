@@ -89,9 +89,17 @@ public class ChristmasController {
             discountTotal+=p;
         }
 
+        int finalTotal=0;
+        finalTotal=total-discountTotal;
+        if (events.containsKey(Event.GIFT)){
+            finalTotal+=25000;
+        }
+
         OutputView.printGiftEvent(gift);
         OutputView.printEvent(events);
         OutputView.printTotalDiscountPrice(discountTotal);
+        OutputView.printFinalPrice(finalTotal);
+//        OutputView.printBage();
 
 
     }
