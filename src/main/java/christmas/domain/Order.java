@@ -9,7 +9,7 @@ public class Order {
     public Order(String food, Integer amount) {
         this.menu = Menu.fromFood(food);
         this.food = food;
-        this.price = menu.getPrice(food);
+        this.price = menu.getPrice();
         this.amount = amount;
     }
 

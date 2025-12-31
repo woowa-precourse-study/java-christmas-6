@@ -18,14 +18,14 @@ public enum Event {
     }
 
     public static boolean isWeekendEventAvailable(String dayOfWeek, Menu menu) {
-        if ((Set.of("금", "토").contains(dayOfWeek)) && menu.equals(Menu.MAIN)) {
+        if ((Set.of("금", "토").contains(dayOfWeek)) && menu.isMain()) {
             return true;
         }
         return false;
     }
 
     public static boolean isWeekdayEventAvailable(String dayOfWeek, Menu menu) {
-        if ((Set.of("일", "월", "화", "수", "목").contains(dayOfWeek)) && menu.equals(Menu.DESERT)) {
+        if ((Set.of("일", "월", "화", "수", "목").contains(dayOfWeek)) && menu.isDessert()) {
             return true;
         }
         return false;

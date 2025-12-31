@@ -76,8 +76,7 @@ public class ChristmasController {
             List<String> parsedInput = Parser.splitBy(ip, "-");
             String food = parsedInput.get(0);
             Validator.validateInvalidMenu(foods.containsKey(food), "중복 메뉴는 입력할 수 없습니다.");
-
-            if (Menu.fromFood(food) != Menu.DRINK) {
+            if (Menu.fromFood(food).getCategory() !=Menu.Category.DRINK) {
                 isOnlyDrink = false;
             }
             int value = Validator.validateIsNumber(parsedInput.get(1));

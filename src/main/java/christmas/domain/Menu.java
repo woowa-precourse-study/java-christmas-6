@@ -1,37 +1,61 @@
 package christmas.domain;
 
-import java.util.List;
-
 public enum Menu {
-    APPETIZER(List.of("양송이수프", "타파스", "시저샐러드"), List.of(6000, 5500, 8000)),
-    MAIN(List.of("티본스테이크", "바비큐립", "해산물파스타", "크리스마스파스타"), List.of(55000, 54000, 35000, 25000)),
-    DESERT(List.of("초코케이크", "아이스크림"), List.of(15000, 5000)),
-    DRINK(List.of("제로콜라", "레드와인", "샴페인"), List.of(3000, 6000, 25000));
+    SOUP("양송이수프", Category.APPETIZER, 6000),
+    TAPAS("타파스", Category.APPETIZER, 5500),
+    SALAD("시저샐러드", Category.APPETIZER,8000),
 
-    private final List<String> foods;
-    private final List<Integer> prices;
+    TBON("티본스테이크",Category.MAIN, 55000),
+    BARBEQUELIB("바비큐립", Category.MAIN, 54000),
+    PASTA("해산물파스타", Category.MAIN, 35000),
+    XPASTA("크리스마스파스타", Category.MAIN, 25000),
 
-    Menu(List<String> foods, List<Integer> prices) {
-        this.foods = foods;
-        this.prices = prices;
+    CHOCOCAKE("초코케이크", Category.DESSERT, 15000),
+    ICECREAM("아이스크림", Category.DESSERT, 5000),
+
+    COKE("제로콜라", Category.DRINK, 3000),
+    WINE("레드와인", Category.DRINK, 6000),
+    CHAMPANE("샴페인", Category.DRINK, 25000);
+
+
+    private final String name;
+    private final Category category;
+    private final int price;
+
+    Menu(String name, Category category, int price) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
     }
 
     public static Menu fromFood(String food) {
         for (Menu menu : Menu.values()) {
-            if (menu.foods.contains(food)) {
+            if (menu.name.contains(food)) {
                 return menu;
             }
         }
         throw new IllegalArgumentException("존재하지 않는 카테고리입니다.");
     }
 
-    public static Integer getPrice(String food) {
-        for (Menu menu : Menu.values()) {
-            if (menu.foods.contains(food)) {
-                return menu.prices.get(menu.foods.indexOf(food));
-            }
-        }
-        throw new IllegalArgumentException("존재하지 않는 카테고리입니다.");
+    public int getPrice() {
+        return price;
     }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public boolean isMain(){
+        return category.equals(Category.MAIN);
+    }
+
+    public boolean isDessert(){
+        return category.equals(Category.DESSERT);
+    }
+
+    public enum Category {
+        APPETIZER, MAIN, DESSERT, DRINK
+    }
+
 
 }
