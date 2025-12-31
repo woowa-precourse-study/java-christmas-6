@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 
 public class ChristmasController {
@@ -28,11 +29,18 @@ public class ChristmasController {
     }
 
     public void run() {
-        int date = inputView.readDate();
+        int date = doRetry(
+                inputView::readDate,
+                "[ERROR] 유효하지 않은 날짜입니다. 다시 입력해 주세요."
+        );
         LocalDate targetDate = LocalDate.of(2023, 12, date);
         String dayOfWeek = DateUtil.getDayOfWeek(targetDate);
 
-        Map<String, Integer> foods = doRetryMenu(inputView.readMenu());
+        Map<String, Integer> foods = doRetry(
+                this::parsingMenu,
+                "[ERROR] 유효하지 않은 주문입니다. 다시 입력해 주세요."
+        );
+
         List<Order> orders = new ArrayList<>();
         for (String food : foods.keySet()) {
             orders.add(new Order(food, foods.get(food)));
@@ -46,17 +54,8 @@ public class ChristmasController {
             gift = "샴페인 1개";
         }
 
-        int discountTotal = 0;
-        for (int p : events.values()) {
-            discountTotal += p;
-        }
-
-        int finalTotal = 0;
-        finalTotal = total - discountTotal;
-        if (events.containsKey(Event.GIFT)) {
-            finalTotal += 25000;
-        }
-
+        int discountTotal = service.getDiscountTotal(events);
+        int finalTotal = service.getFinalTotal(total, discountTotal, events);
         OutputView.printTotalPrice(total);
         OutputView.printOrders(orders);
         OutputView.printGiftEvent(gift);
@@ -64,21 +63,19 @@ public class ChristmasController {
         OutputView.printTotalDiscountPrice(discountTotal);
         OutputView.printFinalPrice(finalTotal);
         OutputView.printBadge(Badge.fromPrice(discountTotal));
-
-
     }
 
-    public Map<String, Integer> parsingMenu(String input) {
-        List<String> inputs = Parser.splitBy(input, ",");
-        int total = 0;
+
+
+    public Map<String, Integer> parsingMenu() {
+        List<String> inputs = Parser.splitBy(inputView.readMenu(), ",");
+        int count = 0;
         boolean isOnlyDrink = true;
         Map<String, Integer> foods = new HashMap<>();
         for (String ip : inputs) {
             List<String> parsedInput = Parser.splitBy(ip, "-");
             String food = parsedInput.get(0);
-            if (foods.containsKey(food)) {
-                throw new IllegalArgumentException("중복 메뉴는 입력할 수 없습니다.");
-            }
+            Validator.validateInvalidMenu(foods.containsKey(food), "중복 메뉴는 입력할 수 없습니다.");
 
             if (Menu.fromFood(food) != Menu.DRINK) {
                 isOnlyDrink = false;
@@ -86,23 +83,22 @@ public class ChristmasController {
             int value = Validator.validateIsNumber(parsedInput.get(1));
             Validator.validateMinimumOrder(value);
             foods.put(food, value);
-            total += value;
+            count += value;
         }
-        if (isOnlyDrink) {
-            throw new IllegalArgumentException("음료만 주문 시, 주문할 수 없습니다.");
-        }
-        Validator.validateOrderRange(total);
+        Validator.validateInvalidMenu(isOnlyDrink, "음료만 주문 시, 주문할 수 없습니다.");
+        Validator.validateOrderRange(count);
         return foods;
     }
 
-    private Map<String, Integer> doRetryMenu(String input) {
+
+    private <T> T doRetry(Supplier<T> action, String errorMessage) {
         int retry = 0;
         while (true) {
             try {
-                return parsingMenu(input);
+                return action.get();
             } catch (IllegalArgumentException e) {
                 retry++;
-                System.out.println("[ERROR] 유효하지 않은 주문입니다. 다시 입력해 주세요.");
+                System.out.println(errorMessage);
 
                 if (retry >= MAX_RETRY) {
                     throw new IllegalStateException("입력 횟수를 초과했습니다.");

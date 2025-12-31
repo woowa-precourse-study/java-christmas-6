@@ -17,7 +17,7 @@ public enum Badge {
 
     public static String fromPrice(int amount) {
         for (Badge badge : Badge.values()) {
-            if (amount > badge.price) {
+            if (amount >= badge.price) {
                 return badge.name;
             }
         }

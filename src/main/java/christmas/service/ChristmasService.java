@@ -57,4 +57,21 @@ public class ChristmasService {
 
         return events;
     }
+
+    public int getFinalTotal(int total, int discountTotal, Map<Event, Integer> events) {
+        int finalTotal = 0;
+        finalTotal = total - discountTotal;
+        if (events.containsKey(Event.GIFT)) {
+            finalTotal += 25000;
+        }
+        return finalTotal;
+    }
+
+    public static int getDiscountTotal(Map<Event, Integer> events) {
+        int discountTotal = 0;
+        for (int p : events.values()) {
+            discountTotal += p;
+        }
+        return discountTotal;
+    }
 }

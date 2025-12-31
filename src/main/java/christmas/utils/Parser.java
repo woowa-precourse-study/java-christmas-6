@@ -15,4 +15,5 @@ public class Parser {
         DecimalFormat df = new DecimalFormat("###,###");
         return df.format(price);
     }
+
 }
