@@ -40,7 +40,11 @@ public class ChristmasController {
 
 
         Map<Event,Integer> events = new HashMap<>();
+        int total=0;
         for (Order order:orders){
+            // 금액 계산
+            total+=order.getAmount()*order.getPrice();
+
             // 주말 할인
             if(Event.isWeekendEventAvailable(dayOfWeek,order.getMenu())){
                 if (!events.containsKey(Event.WEEKEND)){
@@ -73,6 +77,7 @@ public class ChristmasController {
 
         }
 
+        OutputView.printTotalPrice(total);
         OutputView.printEvent(events);
 
 

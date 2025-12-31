@@ -2,6 +2,7 @@ package christmas.controller;
 
 import christmas.domain.Event;
 
+import java.text.DecimalFormat;
 import java.util.List;
 import java.util.Map;
 
@@ -15,9 +16,11 @@ public class OutputView {
 
     }
 
-    public void printTotalPrice(int price) {
+    public static void printTotalPrice(int price) {
         System.out.println("<할인 전 총주문 금액>");
-        System.out.println(price+"원");
+        DecimalFormat df = new DecimalFormat("###,###");
+        String money1Str = df.format(price);
+        System.out.println(String.format("%s원",money1Str));
     }
 
     public static void printEvent(Map<Event, Integer> events) {

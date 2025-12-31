@@ -22,5 +22,10 @@ public class Order {
     }
 
 
+    public int getPrice(){
+        return price;
+    }
+
+
 
 }
