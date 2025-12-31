@@ -83,9 +83,15 @@ public class ChristmasController {
             events.put(Event.GIFT,Event.GIFT.getPrice());
             gift="샴페인 1개";
         }
-        OutputView.printGiftEvent(gift);
 
+        int discountTotal=0;
+        for (int p:events.values()){
+            discountTotal+=p;
+        }
+
+        OutputView.printGiftEvent(gift);
         OutputView.printEvent(events);
+        OutputView.printTotalDiscountPrice(discountTotal);
 
 
     }

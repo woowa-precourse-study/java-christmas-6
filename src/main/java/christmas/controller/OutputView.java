@@ -18,17 +18,17 @@ public class OutputView {
     }
 
     public static void printTotalPrice(int price) {
-        System.out.println("<할인 전 총주문 금액>");
+        System.out.println("\n<할인 전 총주문 금액>");
         System.out.println(String.format("%s원",Parser.formatPrice(price)));
     }
 
     public static void printGiftEvent(String gift) {
-        System.out.println("<증정 메뉴>");
+        System.out.println("\n<증정 메뉴>");
         System.out.println(gift);
     }
 
     public static void printEvent(Map<Event, Integer> events) {
-        System.out.println("<혜택 내역>");
+        System.out.println("\n<혜택 내역>");
         if (events.isEmpty()){
             System.out.println("없음");
             return;
@@ -37,5 +37,11 @@ public class OutputView {
             System.out.printf("%s: -%s원\n",event.getName(),Parser.formatPrice(events.get(event)));
         }
     }
+
+    public static void printTotalDiscountPrice(int price) {
+        System.out.println("\n<총혜택 금액>");
+        System.out.println(String.format("%s원",Parser.formatPrice(price)));
+    }
+
 }
 
