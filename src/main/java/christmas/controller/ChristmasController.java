@@ -38,11 +38,9 @@ public class ChristmasController {
         for (String food : foods.keySet()){
             orders.add(new Order(food,foods.get(food)));
         }
-        ResultDto resultDto=service.searchEvent(orders,date, dayOfWeek);
-
+        int total=service.calculateTotal(orders);
+        Map<Event,Integer> events=service.searchEvent(orders,date, dayOfWeek,total);
         String gift="없음";
-        int total=resultDto.total();
-        Map<Event,Integer> events = resultDto.events();
 
         if (total>=120000){
             events.put(Event.GIFT,Event.GIFT.getPrice());

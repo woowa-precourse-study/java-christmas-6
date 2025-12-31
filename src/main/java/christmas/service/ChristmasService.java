@@ -9,13 +9,21 @@ import java.util.Map;
 
 public class ChristmasService {
 
-    public ResultDto searchEvent(List<Order> orders,int date,String dayOfWeek){
-        Map<Event,Integer> events = new HashMap<>();
+    public int calculateTotal(List<Order> orders){
         int total=0;
         for (Order order:orders){
-            // 금액 계산
             total+=order.getAmount()*order.getPrice();
+        }
+        return total;
+    }
 
+    public Map<Event,Integer> searchEvent(List<Order> orders,int date,String dayOfWeek,int total){
+        Map<Event,Integer> events = new HashMap<>();
+        if (total<=10000){
+            return events;
+        }
+
+        for (Order order:orders){
             // 주말 할인
             if(Event.isWeekendEventAvailable(dayOfWeek,order.getMenu())){
                 if (!events.containsKey(Event.WEEKEND)){
@@ -47,6 +55,6 @@ public class ChristmasService {
 
         }
 
-        return new ResultDto(events,total);
+        return events;
     }
 }
