@@ -17,10 +17,13 @@ public class Order {
         return menu;
     }
 
+    public String getFood(){
+        return food;
+    }
+
     public int getAmount(){
         return amount;
     }
-
 
     public int getPrice(){
         return price;

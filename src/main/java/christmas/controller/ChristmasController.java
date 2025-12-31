@@ -10,7 +10,6 @@ import christmas.service.ChristmasService;
 import christmas.utils.DateUtil;
 import christmas.utils.Parser;
 
-import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -96,6 +95,7 @@ public class ChristmasController {
             finalTotal+=25000;
         }
 
+        OutputView.printOrders(orders);
         OutputView.printGiftEvent(gift);
         OutputView.printEvent(events);
         OutputView.printTotalDiscountPrice(discountTotal);

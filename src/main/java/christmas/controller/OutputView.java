@@ -1,6 +1,7 @@
 package christmas.controller;
 
 import christmas.domain.Event;
+import christmas.domain.Order;
 import christmas.utils.Parser;
 
 import java.text.DecimalFormat;
@@ -13,6 +14,14 @@ public class OutputView {
         System.out.println("<주문 메뉴>");
         for (String food : foods){
             System.out.println(String.format("%s %d개",food));
+        }
+
+    }
+
+    public static void printOrders(List<Order> orders) {
+        System.out.println("\n<주문 메뉴>");
+        for (Order order:orders){
+            System.out.println(String.format("%s %d개",order.getFood(),order.getAmount()));
         }
 
     }
@@ -40,6 +49,10 @@ public class OutputView {
 
     public static void printTotalDiscountPrice(int price) {
         System.out.println("\n<총혜택 금액>");
+        if (price==0){
+            System.out.println(String.format("%s원",Parser.formatPrice(price)));
+            return;
+        }
         System.out.println(String.format("-%s원",Parser.formatPrice(price)));
     }
     public static void printFinalPrice(int price) {

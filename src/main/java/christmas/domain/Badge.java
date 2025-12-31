@@ -1,9 +1,11 @@
 package christmas.domain;
 
 public enum Badge {
-    STAR("별",5000),
+    SANTA("산타",20000),
     TREE("트리",10000),
-    SANTA("산타",20000);
+    STAR("별",5000),
+    NONE("없음",0);
+
 
     private final String name;
     private final int price;
@@ -15,11 +17,11 @@ public enum Badge {
 
     public static String fromPrice(int amount){
         for (Badge badge :Badge.values()){
-            if(amount<badge.price){
+            if(amount>badge.price){
                 return badge.name;
             }
         }
-        return SANTA.name;
+        return NONE.name;
     }
 
 }
