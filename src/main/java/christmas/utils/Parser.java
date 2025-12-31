@@ -1,5 +1,6 @@
 package christmas.utils;
 
+import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.List;
 
@@ -8,5 +9,10 @@ public class Parser {
         return Arrays.stream(input.split(symbols))
                 .map(String::trim)
                 .toList();
+    }
+
+    public static String formatPrice(int price){
+        DecimalFormat df = new DecimalFormat("###,###");
+        return df.format(price);
     }
 }

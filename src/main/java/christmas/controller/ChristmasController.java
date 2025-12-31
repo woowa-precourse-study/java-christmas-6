@@ -77,7 +77,14 @@ public class ChristmasController {
 
         }
 
+        String gift="없음";
         OutputView.printTotalPrice(total);
+        if (total>=120000){
+            events.put(Event.GIFT,Event.GIFT.getPrice());
+            gift="샴페인 1개";
+        }
+        OutputView.printGiftEvent(gift);
+
         OutputView.printEvent(events);
 
 
