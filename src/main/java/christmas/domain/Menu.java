@@ -25,4 +25,13 @@ public enum Menu {
         throw new IllegalArgumentException("존재하지 않는 카테고리입니다.");
     }
 
+    public static Integer getPrice(String food) {
+        for (Menu menu : Menu.values()) {
+            if (menu.foods.contains(food)) {
+                return menu.prices.get(menu.foods.indexOf(food));
+            }
+        }
+        throw new IllegalArgumentException("존재하지 않는 카테고리입니다.");
+    }
+
 }
