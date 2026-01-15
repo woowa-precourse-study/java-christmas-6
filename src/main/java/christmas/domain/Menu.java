@@ -46,11 +46,11 @@ public enum Menu {
     }
 
     public boolean isMain(){
-        return category.equals(Category.MAIN);
+        return Category.MAIN==category;
     }
 
     public boolean isDessert(){
-        return category.equals(Category.DESSERT);
+        return Category.DESSERT==category;
     }
 
     public enum Category {

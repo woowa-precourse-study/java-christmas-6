@@ -1,5 +1,7 @@
 package christmas.exception;
 
+import java.util.List;
+
 public interface Validator {
     void validate(String input);
 
@@ -36,9 +38,15 @@ public interface Validator {
         }
     }
 
-    public static void validateInvalidMenu(boolean foods, String s) {
+    static void validateInvalidMenu(boolean foods, String s) {
         if (foods) {
             throw new IllegalArgumentException(s);
+        }
+    }
+
+    static void validateParingSize(List<String> parsedInput) {
+        if (parsedInput.size() != 2){
+            throw new IllegalArgumentException("[ERROR] 유효하지 않은 주문입니다. 다시 입력해 주세요.");
         }
     }
 

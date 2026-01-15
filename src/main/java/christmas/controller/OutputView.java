@@ -29,9 +29,9 @@ public class OutputView {
         System.out.println(String.format("%s원", Parser.formatPrice(price)));
     }
 
-    public static void printGiftEvent(String gift) {
+    public static void printGiftEvent(boolean hasGift) {
         System.out.println("\n<증정 메뉴>");
-        System.out.println(gift);
+        System.out.println(hasGift ? "샴페인 1개" : "없음");
     }
 
     public static void printEvent(Map<Event, Integer> events) {

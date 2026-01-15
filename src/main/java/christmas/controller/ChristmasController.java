@@ -47,24 +47,22 @@ public class ChristmasController {
         }
         int total = service.calculateTotal(orders);
         Map<Event, Integer> events = service.searchEvent(orders, date, dayOfWeek, total);
-        String gift = "없음";
 
+        boolean hasGift = total >= 120000;
         if (total >= 120000) {
             events.put(Event.GIFT, Event.GIFT.getPrice());
-            gift = "샴페인 1개";
         }
 
         int discountTotal = service.getDiscountTotal(events);
         int finalTotal = service.getFinalTotal(total, discountTotal, events);
         OutputView.printTotalPrice(total);
         OutputView.printOrders(orders);
-        OutputView.printGiftEvent(gift);
+        OutputView.printGiftEvent(hasGift);
         OutputView.printEvent(events);
         OutputView.printTotalDiscountPrice(discountTotal);
         OutputView.printFinalPrice(finalTotal);
         OutputView.printBadge(Badge.fromPrice(discountTotal));
     }
-
 
 
     public Map<String, Integer> parsingMenu() {
@@ -74,13 +72,16 @@ public class ChristmasController {
         Map<String, Integer> foods = new HashMap<>();
         for (String ip : inputs) {
             List<String> parsedInput = Parser.splitBy(ip, "-");
+            Validator.validateParingSize(parsedInput);
             String food = parsedInput.get(0);
             Validator.validateInvalidMenu(foods.containsKey(food), "중복 메뉴는 입력할 수 없습니다.");
-            if (Menu.fromFood(food).getCategory() !=Menu.Category.DRINK) {
+            Menu menu = Menu.fromFood(food);
+            if (menu.getCategory() != Menu.Category.DRINK) {
                 isOnlyDrink = false;
             }
             int value = Validator.validateIsNumber(parsedInput.get(1));
             Validator.validateMinimumOrder(value);
+
             foods.put(food, value);
             count += value;
         }
